@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ต่อกลอน | สามัคคีเภทคำฉันท์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700;800&family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header class="hud" id="hud" hidden>
+  <div class="chip">ข้อ <b id="qNo">1</b>/<span id="qTotal">12</span></div>
+  <div class="chip score">⭐ <b id="score">0</b></div>
+  <div class="chip">🔥 ต่อเนื่อง <b id="streak">0</b></div>
+  <button class="chip item" id="itemBtn" disabled>⏪ ย้อนเวลา ×<b id="itemCount">0</b></button>
+  <button class="chip" id="muteBtn" aria-label="เปิด/ปิดเพลง">🔊</button>
+</header>
+
+<main>
+  <!-- หน้าเริ่ม -->
+  <section class="screen active" id="startScreen">
+    <div class="logo">
+      <span class="l1">ต่อกลอน</span>
+      <span class="l2">สามัคคีเภทคำฉันท์</span>
+    </div>
+    <p class="sub">สัททุลวิกกีฬิต ฉันท์ ๑๙ · เติมคำท้ายวรรคให้ถูกภายใน <b>20 วินาที</b></p>
+    <ul class="rules">
+      <li>⏱️ ตอบเร็ว = ได้คะแนนโบนัสมากขึ้นะงับ</li>
+      <li>🔥 ตอบถูกติดกัน 3 ข้อ รับไอเทมพิเศษไปเลยยนั่นคือ <b>⏪ ย้อนเวลา</b></li>
+      <li>⏪ ย้อนกลับไปแก้ข้อที่พลาด เพื่อเก็บแต้มเพิ่ม</li>
+    </ul>
+    <input class="name-input" id="nameInput" maxlength="16" placeholder="ใส่ชื่อของคุณ" autocomplete="off">
+    <button class="btn-play" id="startBtn">เริ่มเล่น!</button>
+    <button class="btn-ghost" id="boardBtn">🏅 ลีดเดอร์บอร์ด</button>
+    <p class="hint">กดปุ่ม 1–4 บนคีย์บอร์ดเพื่อตอบได้ด้วยนะจ๊ะ</p>
+  </section>
+
+  <!-- หน้าเล่น -->
+  <section class="screen" id="gameScreen">
+    <div class="timer"><div class="timer-bar" id="timerBar"></div><span id="timerNum">20</span></div>
+    <div class="poem-card" id="poemCard">
+      <div class="tag" id="qTag">เติมคำท้ายวรรค</div>
+      <p class="line" id="line1"></p>
+      <p class="line" id="line2"></p>
+    </div>
+    <div class="choices" id="choices"></div>
+    <div class="toast" id="toast"></div>
+  </section>
+
+  <!-- หน้าสรุป -->
+  <section class="screen" id="endScreen">
+    <div class="trophy" id="trophy">🏆</div>
+    <h2 id="endTitle">เก่งมาก!</h2>
+    <div class="final"><span id="finalScore">0</span><small>คะแนน</small></div>
+    <p class="sub" id="endDetail"></p>
+    <div class="stats" id="stats"></div>
+    <div class="stars" id="stars"></div>
+    <div class="board"><h3>🏅 อันดับสูงสุด <small id="endNet"></small></h3><ol id="endBoard"></ol></div>
+    <button class="btn-play" id="againBtn">เล่นอีกครั้ง</button>
+    <button class="btn-ghost" id="homeBtn">กลับหน้าแรก</button>
+  </section>
+
+  <!-- หน้าลีดเดอร์บอร์ด -->
+  <section class="screen" id="boardScreen">
+    <h2 class="board-title">🏅 ลีดเดอร์บอร์ด</h2>
+    <div class="board"><h3>10 อันดับแรก <small id="boardNet"></small></h3><ol id="boardList"></ol></div>
+    <button class="btn-ghost" id="backBtn">← กลับ</button>
+  </section>
+</main>
+
+<div class="flash" id="flash"><span>✖ ตอบผิด!</span></div>
+<div class="confetti" id="confetti"></div>
+<script src="js/leaderboard.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
